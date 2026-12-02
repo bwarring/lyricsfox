@@ -90,6 +90,7 @@
         .platform-badges {
             display: flex;
             justify-content: center;
+            align-items: center;
             gap: 1.5rem;
             margin-bottom: 2rem;
             flex-wrap: wrap;
@@ -99,15 +100,64 @@
         .badge-link {
             transition: transform 0.3s;
             display: inline-block;
+            line-height: 0;
         }
 
         .badge-link:hover {
             transform: scale(1.05);
         }
 
-        .badge-link img {
+        /* Apple badge: reference size (SVG has no built-in padding) */
+        .badge-link.apple img {
             height: 60px;
             width: auto;
+            display: block;
+        }
+
+        /* Google Play badge: the PNG has ~16% transparent padding on every side,
+           so it is scaled up and pulled back with negative margins so the
+           visible badge matches the Apple badge exactly in height. */
+        .badge-link.google img {
+            height: 89px;
+            width: auto;
+            display: block;
+            margin: -14px;
+        }
+
+        /* Web App button: styled to match the store badges */
+        .badge-link.webapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            height: 60px;
+            padding: 0 22px 0 12px;
+            background: #000;
+            color: #fff;
+            border: 1px solid #a6a6a6;
+            border-radius: 10px;
+            text-decoration: none;
+            line-height: 1.1;
+            text-align: left;
+        }
+
+        .badge-link.webapp img {
+            height: 40px;
+            width: 40px;
+            border-radius: 9px;
+            display: block;
+        }
+
+        .webapp-text small {
+            display: block;
+            font-size: 0.7rem;
+            letter-spacing: 0.03em;
+            opacity: 0.9;
+        }
+
+        .webapp-text strong {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 600;
         }
 
         .cta-button {
@@ -373,8 +423,33 @@
                 gap: 1rem;
             }
 
-            .badge-link img {
+            .badge-link.apple img {
                 height: 50px;
+            }
+
+            .badge-link.google img {
+                height: 74px;
+                margin: -12px;
+            }
+
+            .badge-link.webapp {
+                height: 50px;
+                padding: 0 18px 0 10px;
+                gap: 10px;
+            }
+
+            .badge-link.webapp img {
+                height: 34px;
+                width: 34px;
+                border-radius: 8px;
+            }
+
+            .webapp-text small {
+                font-size: 0.6rem;
+            }
+
+            .webapp-text strong {
+                font-size: 1.05rem;
             }
 
             .nav-links {
@@ -525,13 +600,21 @@
         <p>The complete hands-free lyrics solution for performers and music professionals</p>
 
         <div class="platform-badges">
-            <a href="#" class="badge-link" aria-label="Download on the App Store">
+            <a href="#" class="badge-link apple" aria-label="Download on the App Store">
                 <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
                     alt="Download on the App Store">
             </a>
-            <a href="#" class="badge-link" aria-label="Get it on Google Play">
+            <a href="#" class="badge-link google" aria-label="Get it on Google Play">
                 <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
                     alt="Get it on Google Play">
+            </a>
+            <a href="https://bwarring.github.io/lyricsfox-webapp/" class="badge-link webapp" target="_blank"
+                rel="noopener" aria-label="Launch the LyricsFox Web App">
+                <img src="https://bwarring.github.io/lyricsfox-webapp/icons/Icon-192.png" alt="LyricsFox Web App icon">
+                <span class="webapp-text">
+                    <small>Launch the</small>
+                    <strong>Web App</strong>
+                </span>
             </a>
         </div>
 
@@ -629,12 +712,13 @@
                 <p>Share your curated lyrics and setlists. Export your work for backup, collaboration, or use across
                     multiple devices.</p>
             </div>
+        </div>
 
-            <div class="more-features">
-                <h3>And Much More...</h3>
-                <p>LyricsFox is constantly evolving with new features designed specifically for music entertainment
-                    professionals. Stay tuned for updates!</p>
-            </div>
+        <div class="more-features">
+            <h3>And Much More...</h3>
+            <p>LyricsFox is constantly evolving with new features designed specifically for music entertainment
+                professionals. Stay tuned for updates!</p>
+        </div>
     </section>
 
 
