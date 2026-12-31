@@ -1,3 +1,4 @@
+<!-- CR04.MobileAppUnavailableMessage -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -391,6 +392,98 @@
             padding: 2rem;
         }
 
+        /* Inline "coming soon" note under the badges */
+        .hero .coming-soon-note {
+            font-size: 1rem;
+            margin: -0.5rem auto 1.5rem;
+            max-width: 600px;
+        }
+
+        .coming-soon-note a {
+            color: #fff;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        /* Coming-soon popup */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            color: #333;
+            max-width: 440px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            animation: fadeInUp 0.3s;
+        }
+
+        .modal-box .modal-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-box h3 {
+            font-size: 1.6rem;
+            color: #667eea;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-box p {
+            color: #555;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .modal-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            border: 2px solid #667eea;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent;
+            color: white;
+        }
+
+        .modal-btn.secondary {
+            background: white;
+            color: #667eea;
+        }
+
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -600,11 +693,11 @@
         <p>The complete hands-free lyrics solution for performers and music professionals</p>
 
         <div class="platform-badges">
-            <a href="#" class="badge-link apple" aria-label="Download on the App Store">
+            <a href="#coming-soon" class="badge-link apple" aria-label="Download on the App Store (coming soon)">
                 <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
                     alt="Download on the App Store">
             </a>
-            <a href="#" class="badge-link google" aria-label="Get it on Google Play">
+            <a href="#coming-soon" class="badge-link google" aria-label="Get it on Google Play (coming soon)">
                 <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
                     alt="Get it on Google Play">
             </a>
@@ -617,6 +710,10 @@
                 </span>
             </a>
         </div>
+
+        <p class="coming-soon-note">The LyricsFox mobile app is not available yet, but will be once it completes the
+            publishing process. Until then, <a href="https://bwarring.github.io/lyricsfox-webapp/" target="_blank"
+                rel="noopener">visit the Web App</a>.</p>
 
         <a href="#promo" class="cta-button">Watch Video</a>
     </section>
@@ -797,6 +894,56 @@
     <footer>
         <p>&copy; 2026 Warring Associates LLC. All rights reserved.</p>
     </footer>
+
+    <!-- Coming-soon popup (opened by the App Store / Google Play badges) -->
+    <div id="coming-soon-modal" class="modal-overlay" role="dialog" aria-modal="true"
+        aria-labelledby="coming-soon-title">
+        <div class="modal-box">
+            <div class="modal-icon">📱</div>
+            <h3 id="coming-soon-title">Coming Soon</h3>
+            <p>LyricsFox mobile app is coming soon. It is currently in the test and review process.</p>
+            <p>In the meantime, you can use LyricsFox right now in your browser.</p>
+            <div class="modal-actions">
+                <a href="https://bwarring.github.io/lyricsfox-webapp/" target="_blank" rel="noopener"
+                    class="modal-btn primary">Visit the Web App</a>
+                <button type="button" class="modal-btn secondary" id="coming-soon-close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const modal = document.getElementById('coming-soon-modal');
+            const closeBtn = document.getElementById('coming-soon-close');
+            let lastFocused = null;
+
+            function openModal(e) {
+                e.preventDefault();
+                lastFocused = document.activeElement;
+                modal.classList.add('open');
+                closeBtn.focus();
+            }
+
+            function closeModal() {
+                modal.classList.remove('open');
+                if (lastFocused) lastFocused.focus();
+            }
+
+            document.querySelectorAll('.badge-link.apple, .badge-link.google').forEach(function (link) {
+                link.addEventListener('click', openModal);
+            });
+
+            closeBtn.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) closeModal();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+            });
+        })();
+    </script>
 
     <script>
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
